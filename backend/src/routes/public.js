@@ -1,6 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const { useSupabase, supabase, readStore, writeStore, generateReferenceCode } = require('../db');
+const { useSupabase, supabase, readStore, writeStore, generateReferenceCode, seedSupabaseIfEmpty } = require('../db');
 const { sanitizeString } = require('../middleware/auth');
 
 const router = express.Router();
@@ -12,6 +12,7 @@ router.get('/health', (_req, res) => {
 router.get('/games', async (_req, res, next) => {
   try {
     if (useSupabase) {
+      await seedSupabaseIfEmpty();
       const { data: games, error } = await supabase
         .from('games')
         .select('*, game_settings(*), prizes(*)')

@@ -267,10 +267,22 @@ function generateReferenceCode() {
   return code;
 }
 
+async function seedSupabaseIfEmpty() {
+  if (!useSupabase) return;
+  const { data: existing, error } = await supabase.from('games').select('id').limit(1);
+  if (error || (existing && existing.length > 0)) return;
+
+  const seed = createInitialSeed();
+  await supabase.from('games').upsert(seed.games, { onConflict: 'slug' });
+  await supabase.from('game_settings').upsert(seed.game_settings, { onConflict: 'game_id' });
+  await supabase.from('prizes').upsert(seed.prizes, { onConflict: 'id' });
+}
+
 module.exports = {
   useSupabase,
   supabase,
   readStore,
   writeStore,
   generateReferenceCode,
+  seedSupabaseIfEmpty,
 };
