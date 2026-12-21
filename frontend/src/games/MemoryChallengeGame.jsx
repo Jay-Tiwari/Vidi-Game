@@ -15,8 +15,14 @@ const PADS = [
   { id: 9, base: 'bg-lime-500/75 border-lime-300/50', lit: 'bg-lime-400 shadow-[0_0_28px_#a3e635] border-white', freq: 659.25 },
 ];
 
-export default function MemoryChallengeGame({ settings, onComplete, disabled }) {
-  const targetRounds = Number(settings?.win_threshold ?? 6);
+const ROUND_LENGTHS = [4, 6, 8, 10, 12];
+
+function generateFreshSequence(length) {
+  return Array.from({ length }, () => Math.floor(Math.random() * PADS.length));
+}
+
+export default function MemoryChallengeGame({ onComplete, disabled }) {
+  const totalRounds = ROUND_LENGTHS.length;
 
   const [status, setStatus] = useState('idle'); // idle | showing | input | finished
   const [sequence, setSequence] = useState([]);
@@ -27,11 +33,11 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
   const playSequence = async (seq) => {
     setStatus('showing');
     for (let i = 0; i < seq.length; i++) {
-      await new Promise((r) => setTimeout(r, 240));
+      await new Promise((r) => setTimeout(r, 150));
       const padId = seq[i];
       setActivePad(padId);
-      arcadeAudio.playTone(PADS[padId].freq, 0.18, 'sine', 0.1);
-      await new Promise((r) => setTimeout(r, 280));
+      arcadeAudio.playTone(PADS[padId].freq, 0.14, 'sine', 0.1);
+      await new Promise((r) => setTimeout(r, 190));
       setActivePad(null);
     }
     setUserIndex(0);
@@ -41,8 +47,7 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
   const startGame = () => {
     if (disabled) return;
     arcadeAudio.playClick();
-    const first = Math.floor(Math.random() * PADS.length);
-    const initialSeq = [first];
+    const initialSeq = generateFreshSequence(ROUND_LENGTHS[0]);
     setSequence(initialSeq);
     setRound(1);
     playSequence(initialSeq);
@@ -51,8 +56,8 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
   const handlePadClick = (padId) => {
     if (status !== 'input') return;
     setActivePad(padId);
-    arcadeAudio.playTone(PADS[padId].freq, 0.14, 'sine', 0.1);
-    setTimeout(() => setActivePad(null), 160);
+    arcadeAudio.playTone(PADS[padId].freq, 0.12, 'sine', 0.1);
+    setTimeout(() => setActivePad(null), 140);
 
     if (padId !== sequence[userIndex]) {
       setStatus('finished');
@@ -60,26 +65,27 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
       onComplete({
         won: false,
         scoreValue: round - 1,
-        resultSummary: `Wrong colour on round ${round} of ${targetRounds}`,
+        resultSummary: `Wrong colour on round ${round} of ${totalRounds} (sequence length ${sequence.length})`,
       });
       return;
     }
 
     const nextIdx = userIndex + 1;
     if (nextIdx === sequence.length) {
-      if (sequence.length >= targetRounds) {
+      if (round >= totalRounds) {
         setStatus('finished');
         arcadeAudio.playWin();
         onComplete({
           won: true,
-          scoreValue: targetRounds,
-          resultSummary: `Completed all ${targetRounds} colour memory rounds!`,
+          scoreValue: totalRounds,
+          resultSummary: `Conquered all ${totalRounds} extreme memory rounds (up to ${ROUND_LENGTHS[totalRounds - 1]} colours)!`,
         });
       } else {
-        const nextSeq = [...sequence, Math.floor(Math.random() * PADS.length)];
+        const nextRound = round + 1;
+        const nextSeq = generateFreshSequence(ROUND_LENGTHS[nextRound - 1]);
         setSequence(nextSeq);
-        setRound(nextSeq.length);
-        setTimeout(() => playSequence(nextSeq), 400);
+        setRound(nextRound);
+        setTimeout(() => playSequence(nextSeq), 420);
       }
     } else {
       setUserIndex(nextIdx);
@@ -88,10 +94,15 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="mb-6 font-mono-arcade text-sm text-amber-100">
-        ROUND: <span className="text-pink-300 font-bold text-lg">{round}</span> / {targetRounds}
+      <div className="mb-6 font-mono-arcade text-sm text-amber-100 text-center">
+        ROUND: <span className="text-pink-300 font-bold text-lg">{round}</span> / {totalRounds}
+        {sequence.length > 0 && (
+          <span className="ml-3 text-xs text-amber-200/80">
+            ({sequence.length} colours)
+          </span>
+        )}
         <span className="ml-4 text-xs uppercase tracking-widest text-amber-300">
-          {status === 'showing' ? 'WATCH COLOURS...' : status === 'input' ? 'YOUR TURN!' : ''}
+          {status === 'showing' ? 'WATCH FAST...' : status === 'input' ? 'YOUR TURN!' : ''}
         </span>
       </div>
 
@@ -120,7 +131,7 @@ export default function MemoryChallengeGame({ settings, onComplete, disabled }) 
           disabled={disabled}
           className="px-10 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-pink-400 to-amber-300 text-[#1b1215] flex items-center gap-3 hover:scale-105 transition-transform cursor-pointer"
         >
-          <Play className="w-5 h-5 fill-current" /> START SEQUENCE
+          <Play className="w-5 h-5 fill-current" /> START EXTREME
         </button>
       )}
     </div>
