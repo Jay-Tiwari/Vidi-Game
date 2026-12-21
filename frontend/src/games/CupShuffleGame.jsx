@@ -27,7 +27,7 @@ export default function CupShuffleGame({ onComplete, disabled }) {
     let current = [0, 1, 2, 3, 4];
     const swaps = 14;
     for (let i = 0; i < swaps; i++) {
-      await new Promise((r) => setTimeout(r, 175));
+      await new Promise((r) => setTimeout(r, 235));
       const a = Math.floor(Math.random() * CUP_COUNT);
       let b = Math.floor(Math.random() * CUP_COUNT);
       while (b === a) b = Math.floor(Math.random() * CUP_COUNT);
@@ -86,7 +86,7 @@ export default function CupShuffleGame({ onComplete, disabled }) {
             <motion.div
               key={cupId}
               animate={{ x: xOffset }}
-              transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+              transition={{ type: 'spring', stiffness: 340, damping: 25 }}
               className="absolute flex flex-col items-center"
             >
               {hasOrb && (status === 'revealing' || status === 'finished') && (
