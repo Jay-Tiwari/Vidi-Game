@@ -68,13 +68,6 @@ export default function GamesPage() {
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00f0ff]/20 to-[#b026ff]/20 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
-                        DIFFICULTY_COLORS[game.difficulty] || DIFFICULTY_COLORS.Medium
-                      }`}
-                    >
-                      {game.difficulty}
-                    </span>
                   </div>
 
                   <h2 className="font-arcade text-xl font-bold text-white mb-2">{game.name}</h2>

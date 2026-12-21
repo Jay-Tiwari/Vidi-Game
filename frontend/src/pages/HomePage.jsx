@@ -131,7 +131,6 @@ export default function HomePage() {
                   <div className="w-11 h-11 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff] group-hover:scale-110 transition-transform">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[#b026ff] font-semibold text-xs">{game.difficulty}</span>
                 </div>
                 <h3 className="font-arcade font-bold text-white text-base mb-1">{game.name}</h3>
                 <p className="text-xs text-slate-400 line-clamp-2">{game.description}</p>
