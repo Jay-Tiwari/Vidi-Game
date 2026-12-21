@@ -131,18 +131,10 @@ export default function HomePage() {
                   <div className="w-11 h-11 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff] group-hover:scale-110 transition-transform">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono-arcade text-xs font-bold text-[#00f0ff]">
-                    ₹{Number(game.entry_fee).toFixed(0)} / play
-                  </span>
+                  <span className="text-[#b026ff] font-semibold text-xs">{game.difficulty}</span>
                 </div>
                 <h3 className="font-arcade font-bold text-white text-base mb-1">{game.name}</h3>
-                <p className="text-xs text-slate-400 line-clamp-2 mb-3">{game.description}</p>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">
-                    Prize: <strong className="text-slate-200">{game.prize?.name || 'Stall Treat'}</strong>
-                  </span>
-                  <span className="text-[#b026ff] font-semibold">{game.difficulty}</span>
-                </div>
+                <p className="text-xs text-slate-400 line-clamp-2">{game.description}</p>
               </Link>
             );
           })}

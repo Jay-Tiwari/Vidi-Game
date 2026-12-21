@@ -52,10 +52,6 @@ export default function ResultModal({ result, onPlayAgain }) {
                   <span>GAME</span>
                   <span className="text-white font-semibold">{result.gameName}</span>
                 </div>
-                <div className="flex justify-between text-xs text-slate-400">
-                  <span>PRIZE WON</span>
-                  <span className="text-[#00f0ff] font-bold">{result.winner?.prize_name}</span>
-                </div>
                 <div className="flex justify-between items-center pt-2 border-t border-white/10">
                   <span className="text-xs text-slate-400">REFERENCE</span>
                   <span className="font-mono-arcade text-base font-extrabold text-[#b026ff] tracking-wider">

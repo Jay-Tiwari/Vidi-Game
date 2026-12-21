@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Timer, Target, Brain, Zap, Eye, Hash, Gift } from 'lucide-react';
+import { Play, Timer, Target, Brain, Zap, Eye, Hash } from 'lucide-react';
 import { fetchGames } from '../utils/api';
 import { arcadeAudio } from '../utils/sound';
 
@@ -78,24 +78,7 @@ export default function GamesPage() {
                   </div>
 
                   <h2 className="font-arcade text-xl font-bold text-white mb-2">{game.name}</h2>
-                  <p className="text-sm text-slate-400 mb-4 leading-relaxed">{game.description}</p>
-
-                  <div className="rounded-xl bg-black/40 border border-white/5 p-3 mb-5 space-y-1.5 text-xs">
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Entry Fee</span>
-                      <span className="font-mono-arcade font-bold text-[#00f0ff]">
-                        ₹{Number(game.entry_fee).toFixed(0)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400 flex items-center gap-1">
-                        <Gift className="w-3.5 h-3.5 text-[#b026ff]" /> Prize
-                      </span>
-                      <span className="font-semibold text-white">
-                        {game.prize?.name || 'Stall Treat'}
-                      </span>
-                    </div>
-                  </div>
+                  <p className="text-sm text-slate-400 mb-5 leading-relaxed">{game.description}</p>
                 </div>
 
                 <Link

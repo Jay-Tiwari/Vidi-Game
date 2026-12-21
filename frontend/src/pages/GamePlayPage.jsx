@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Info, Gift, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Info, RotateCcw } from 'lucide-react';
 import { fetchGameBySlug, submitAttempt } from '../utils/api';
 import ResultModal from '../components/ResultModal';
 import StopAt10Game from '../games/StopAt10Game';
@@ -109,14 +109,6 @@ export default function GamePlayPage() {
         <div className="glass-panel rounded-2xl p-6 border border-white/10 mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
             <h1 className="font-arcade text-2xl sm:text-3xl font-black text-white">{game.name}</h1>
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/30 font-mono-arcade text-xs font-bold text-[#00f0ff]">
-                Fee: ₹{Number(game.entry_fee).toFixed(0)}
-              </span>
-              <span className="px-3 py-1 rounded-lg bg-[#b026ff]/15 border border-[#b026ff]/30 text-xs font-semibold text-[#b026ff] flex items-center gap-1.5">
-                <Gift className="w-3.5 h-3.5" /> {game.prize?.name || 'Stall Treat'}
-              </span>
-            </div>
           </div>
 
           <div className="flex items-start gap-2.5 text-sm text-slate-300 bg-black/40 rounded-xl p-3.5 border border-white/5">
