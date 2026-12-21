@@ -23,7 +23,25 @@ router.post('/login', async (req, res, next) => {
         .select('*')
         .eq('username', username)
         .single();
-      if (!error && data) adminUser = data;
+      if (!error && data) {
+        adminUser = data;
+      } else {
+        const envUser = process.env.ADMIN_USERNAME || 'admin';
+        const envPass = process.env.ADMIN_PASSWORD || '';
+        if (envPass && username === envUser && password === envPass) {
+          const password_hash = bcrypt.hashSync(envPass, 10);
+          const { data: created, error: insertErr } = await supabase
+            .from('admin_users')
+            .upsert({ username: envUser, password_hash }, { onConflict: 'username' })
+            .select()
+            .single();
+          if (!insertErr && created) {
+            adminUser = created;
+          } else {
+            adminUser = { id: 'env-admin', username: envUser, password_hash };
+          }
+        }
+      }
     } else {
       const store = readStore();
       adminUser = store.admin_users.find((u) => u.username === username) || null;
