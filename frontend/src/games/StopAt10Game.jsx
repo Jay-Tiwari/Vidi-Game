@@ -3,7 +3,7 @@ import { Play, Square } from 'lucide-react';
 import { arcadeAudio } from '../utils/sound';
 
 export default function StopAt10Game({ settings, onComplete, disabled }) {
-  const tolerance = Number(settings?.win_threshold ?? 0.15);
+  const tolerance = 0;
   const [status, setStatus] = useState('idle'); // idle | running | finished
   const [elapsed, setElapsed] = useState(0);
   const startRef = useRef(0);
@@ -46,22 +46,21 @@ export default function StopAt10Game({ settings, onComplete, disabled }) {
     setElapsed(rounded);
     setStatus('finished');
 
-    const diff = Math.abs(rounded - 10.0);
-    const won = diff <= tolerance;
+    const won = rounded === 10.0;
     if (won) arcadeAudio.playWin();
     else arcadeAudio.playLose();
 
     onComplete({
       won,
       scoreValue: rounded,
-      resultSummary: `Stopped at ${rounded.toFixed(2)}s (Target: 10.00s ± ${tolerance.toFixed(2)}s)`,
+      resultSummary: `Stopped at ${rounded.toFixed(2)}s (Target: Exact 10.00s)`,
     });
   };
 
   return (
     <div className="flex flex-col items-center justify-center py-6">
-      <div className="mb-4 text-xs font-mono-arcade uppercase tracking-widest text-[#00f0ff]">
-        Target: 10.00s &nbsp;|&nbsp; Tolerance: ±{tolerance.toFixed(2)}s
+      <div className="mb-4 text-xs font-mono-arcade uppercase tracking-widest text-amber-300">
+        Target: Exact 10.00s
       </div>
 
       <div className="w-full max-w-md rounded-2xl bg-black/70 border border-[#00f0ff]/40 neon-border-blue p-8 text-center mb-8">

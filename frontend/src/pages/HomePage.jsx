@@ -34,16 +34,16 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-[#00f0ff]/30 text-[#00f0ff] text-xs font-bold tracking-widest uppercase mb-6"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Skill-Based Arcade • Instant Treats
+            <Sparkles className="w-3.5 h-3.5" /> Sweet Cake Stall • Skill-Based Mini-Games
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45 }}
-            className="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-[#00f0ff] via-white to-[#ff2a55] bg-clip-text text-transparent"
+            className="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-amber-100 via-pink-300 to-amber-300 bg-clip-text text-transparent"
           >
-            STALL ARCADE
+            CAKE STALL ARCADE
           </motion.h1>
 
           <motion.p
@@ -63,7 +63,7 @@ export default function HomePage() {
             <Link
               to="/games"
               onClick={() => arcadeAudio.playClick()}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-[#ff2a55] via-[#b026ff] to-[#00f0ff] text-white shadow-[0_0_30px_rgba(176,38,255,0.45)] hover:scale-105 active:scale-95 transition-transform"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 text-[#140d10] shadow-[0_0_30px_rgba(244,114,182,0.4)] hover:scale-105 active:scale-95 transition-transform"
             >
               <Play className="w-6 h-6 fill-current" />
               PLAY NOW
