@@ -1,0 +1,107 @@
+import { useEffect, useRef, useState } from 'react';
+import { Zap, Play } from 'lucide-react';
+import { arcadeAudio } from '../utils/sound';
+
+export default function ReactionMasterGame({ settings, onComplete, disabled }) {
+  const maxMs = Number(settings?.win_threshold ?? 280);
+  const [status, setStatus] = useState('idle'); // idle | waiting | ready | finished
+  const [reactionMs, setReactionMs] = useState(null);
+  const timeoutRef = useRef(null);
+  const readyTimeRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const startTest = () => {
+    if (disabled) return;
+    arcadeAudio.playClick();
+    setReactionMs(null);
+    setStatus('waiting');
+    const delay = 1500 + Math.random() * 2800;
+    timeoutRef.current = setTimeout(() => {
+      readyTimeRef.current = performance.now();
+      setStatus('ready');
+      arcadeAudio.playTone(900, 0.1, 'sine', 0.1);
+    }, delay);
+  };
+
+  const handleZoneClick = () => {
+    if (status === 'waiting') {
+      clearTimeout(timeoutRef.current);
+      setStatus('finished');
+      arcadeAudio.playLose();
+      onComplete({
+        won: false,
+        scoreValue: 0,
+        resultSummary: 'Too early! You clicked before the signal.',
+      });
+      return;
+    }
+
+    if (status === 'ready') {
+      const ms = Math.round(performance.now() - readyTimeRef.current);
+      setReactionMs(ms);
+      setStatus('finished');
+      const won = ms <= maxMs;
+      if (won) arcadeAudio.playWin();
+      else arcadeAudio.playLose();
+
+      onComplete({
+        won,
+        scoreValue: ms,
+        resultSummary: `Reaction time: ${ms}ms (Target: ≤ ${maxMs}ms)`,
+      });
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center py-6">
+      <div className="mb-4 font-mono-arcade text-xs uppercase tracking-widest text-[#00f0ff]">
+        Winning Threshold: ≤ {maxMs}ms
+      </div>
+
+      {status === 'idle' ? (
+        <div className="w-full max-w-md h-56 rounded-2xl bg-black/60 border border-white/15 flex flex-col items-center justify-center p-6 text-center">
+          <Zap className="w-10 h-10 text-[#00f0ff] mb-3" />
+          <p className="text-slate-300 text-sm mb-6">
+            Wait for the box to turn <span className="text-emerald-400 font-bold">ELECTRIC GREEN</span>, then tap it as fast as you can!
+          </p>
+          <button
+            onClick={startTest}
+            disabled={disabled}
+            className="px-10 py-3.5 rounded-xl font-arcade font-black bg-gradient-to-r from-[#00f0ff] to-[#b026ff] text-black flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer"
+          >
+            <Play className="w-5 h-5 fill-current" /> START
+          </button>
+        </div>
+      ) : (
+        <button
+          onClick={handleZoneClick}
+          disabled={status === 'finished'}
+          className={`w-full max-w-md h-56 rounded-2xl border-2 flex flex-col items-center justify-center transition-colors cursor-pointer ${
+            status === 'waiting'
+              ? 'bg-[#ff2a55]/20 border-[#ff2a55] text-[#ff2a55]'
+              : status === 'ready'
+              ? 'bg-emerald-500 border-white text-black shadow-[0_0_40px_rgba(16,185,129,0.7)]'
+              : 'bg-black/60 border-white/15 text-white'
+          }`}
+        >
+          {status === 'waiting' && (
+            <span className="font-arcade text-2xl font-black tracking-wider">WAIT FOR GREEN...</span>
+          )}
+          {status === 'ready' && (
+            <span className="font-arcade text-3xl font-black tracking-wider">TAP NOW!</span>
+          )}
+          {status === 'finished' && (
+            <span className="font-mono-arcade text-3xl font-black">
+              {reactionMs !== null ? `${reactionMs} ms` : 'EARLY CLICK!'}
+            </span>
+          )}
+        </button>
+      )}
+    </div>
+  );
+}

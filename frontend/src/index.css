@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --neon-blue: #00f0ff;
+    --neon-purple: #b026ff;
+    --neon-red: #ff2a55;
+    --bg-deep: #06060a;
+    --surface: #111119;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #06060a;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+}
+
+.font-arcade {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-mono-arcade {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glass-panel {
+  background: rgba(17, 17, 25, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-border-blue {
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.5);
+}
+
+.neon-border-purple {
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.25), inset 0 0 12px rgba(176, 38, 255, 0.08);
+  border-color: rgba(176, 38, 255, 0.5);
+}
+
+.neon-border-red {
+  box-shadow: 0 0 18px rgba(255, 42, 85, 0.28), inset 0 0 12px rgba(255, 42, 85, 0.08);
+  border-color: rgba(255, 42, 85, 0.55);
+}
+
+.arcade-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 38, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
