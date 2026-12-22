@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Info, RotateCcw } from 'lucide-react';
 import { fetchGameBySlug, submitAttempt } from '../utils/api';
+import { getDisplayGameName } from '../utils/gameNames';
 import ResultModal from '../components/ResultModal';
 import StopAt10Game from '../games/StopAt10Game';
 import TargetTapGame from '../games/TargetTapGame';
@@ -50,7 +51,7 @@ export default function GamePlayPage() {
       setResult({
         won,
         resultSummary,
-        gameName: res.gameName || game?.name,
+        gameName: getDisplayGameName(slug, res.gameName || game?.name),
         winner: res.winner,
       });
     } catch (err) {
@@ -67,17 +68,17 @@ export default function GamePlayPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center font-arcade text-slate-400">
-        Loading game...
+      <div className="min-h-[calc(100vh-4rem)] bakery-sprinkle-bg flex items-center justify-center font-arcade text-[#4A2922]/75 text-lg">
+        Loading sweet challenge...
       </div>
     );
   }
 
   if (error || !game) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center p-6 text-center">
-        <p className="text-[#ff2a55] font-arcade mb-4">{error || 'Game not found'}</p>
-        <Link to="/games" className="text-[#00f0ff] hover:underline">
+      <div className="min-h-[calc(100vh-4rem)] bakery-sprinkle-bg flex flex-col items-center justify-center p-6 text-center">
+        <p className="text-[#D94355] font-arcade text-lg mb-4">{error || 'Game not found'}</p>
+        <Link to="/games" className="text-[#4A2922] font-semibold hover:underline">
           &larr; Back to Games
         </Link>
       </div>
@@ -85,40 +86,41 @@ export default function GamePlayPage() {
   }
 
   const GameComponent = GAME_COMPONENTS[game.slug];
+  const displayName = getDisplayGameName(game.slug, game.name);
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] arcade-grid-bg py-8 px-4 sm:px-6">
+    <div className="min-h-[calc(100vh-4rem)] bakery-sprinkle-bg py-8 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <Link
             to="/games"
-            className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#4A2922] hover:text-[#D94355] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Games
           </Link>
 
           <button
             onClick={handlePlayAgain}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-xs font-bold text-[#4A2922] hover:bg-[#F5A6B8]/30 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
         </div>
 
         {/* Game Header */}
-        <div className="glass-panel rounded-2xl p-6 border border-white/10 mb-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-            <h1 className="font-arcade text-2xl sm:text-3xl font-black text-white">{game.name}</h1>
-          </div>
+        <div className="bakery-card rounded-3xl p-6 mb-6">
+          <h1 className="font-arcade text-2xl sm:text-3xl font-bold text-[#4A2922] mb-3">
+            {displayName}
+          </h1>
 
-          <div className="flex items-start gap-2.5 text-sm text-slate-300 bg-black/40 rounded-xl p-3.5 border border-white/5">
-            <Info className="w-4 h-4 text-[#00f0ff] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 text-sm text-[#4A2922]/85 bg-[#FFF5E8] rounded-2xl p-4 border border-[#F5A6B8]/50">
+            <Info className="w-4 h-4 text-[#D94355] shrink-0 mt-0.5" />
             <p>{game.instructions}</p>
           </div>
         </div>
 
         {/* Game Stage */}
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 border border-[#00f0ff]/30 neon-border-blue">
+        <div className="bakery-card rounded-3xl p-6 sm:p-8">
           {GameComponent ? (
             <GameComponent
               key={attemptKey}
@@ -127,7 +129,7 @@ export default function GamePlayPage() {
               disabled={submitting || Boolean(result)}
             />
           ) : (
-            <div className="text-center py-12 text-slate-400">Game module unavailable.</div>
+            <div className="text-center py-12 text-[#4A2922]/70">Game module unavailable.</div>
           )}
         </div>
       </div>

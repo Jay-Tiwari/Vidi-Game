@@ -94,14 +94,14 @@ export default function MemoryChallengeGame({ onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="mb-6 font-mono-arcade text-sm text-amber-100 text-center">
-        ROUND: <span className="text-pink-300 font-bold text-lg">{round}</span> / {totalRounds}
+      <div className="mb-6 font-mono-arcade text-sm text-[#4A2922] text-center">
+        ROUND: <span className="text-[#D94355] font-bold text-lg">{round}</span> / {totalRounds}
         {sequence.length > 0 && (
-          <span className="ml-3 text-xs text-amber-200/80">
+          <span className="ml-3 text-xs text-[#4A2922]/75">
             ({sequence.length} colours)
           </span>
         )}
-        <span className="ml-4 text-xs uppercase tracking-widest text-amber-300">
+        <span className="ml-4 text-xs uppercase tracking-widest text-[#D9A45B] font-bold">
           {status === 'showing' ? 'WATCH FAST...' : status === 'input' ? 'YOUR TURN!' : ''}
         </span>
       </div>
@@ -129,9 +129,9 @@ export default function MemoryChallengeGame({ onComplete, disabled }) {
         <button
           onClick={startGame}
           disabled={disabled}
-          className="px-10 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-pink-400 to-amber-300 text-[#1b1215] flex items-center gap-3 hover:scale-105 transition-transform cursor-pointer"
+          className="px-10 py-4 rounded-full font-arcade font-bold text-lg bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 flex items-center gap-3 hover:brightness-105 transition-all cursor-pointer"
         >
-          <Play className="w-5 h-5 fill-current" /> START EXTREME
+          <Play className="w-5 h-5 fill-current" /> START SWEET MEMORY
         </button>
       )}
     </div>

@@ -59,14 +59,14 @@ export default function StopAt10Game({ settings, onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center justify-center py-6">
-      <div className="mb-4 text-xs font-mono-arcade uppercase tracking-widest text-amber-300">
+      <div className="mb-4 text-xs font-mono-arcade uppercase tracking-widest text-[#D94355] font-bold">
         Target: Exact 10.00s
       </div>
 
-      <div className="w-full max-w-md rounded-2xl bg-black/70 border border-[#00f0ff]/40 neon-border-blue p-8 text-center mb-8">
-        <div className="font-mono-arcade text-6xl sm:text-7xl font-black tracking-tight text-white">
+      <div className="w-full max-w-md rounded-3xl bg-[#FFF5E8] border-2 border-[#F5A6B8] p-8 text-center mb-8 shadow-inner">
+        <div className="font-mono-arcade text-6xl sm:text-7xl font-bold tracking-tight text-[#4A2922]">
           {elapsed.toFixed(2)}
-          <span className="text-2xl text-[#00f0ff] ml-1">s</span>
+          <span className="text-2xl text-[#D94355] ml-1">s</span>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export default function StopAt10Game({ settings, onComplete, disabled }) {
         <button
           onClick={handleStart}
           disabled={disabled}
-          className="px-10 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-[#00f0ff] to-[#b026ff] text-black flex items-center gap-3 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+          className="px-10 py-4 rounded-full font-arcade font-bold text-lg bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 flex items-center gap-3 hover:brightness-105 transition-all cursor-pointer"
         >
           <Play className="w-5 h-5 fill-current" /> START TIMER
         </button>
@@ -83,14 +83,14 @@ export default function StopAt10Game({ settings, onComplete, disabled }) {
       {status === 'running' && (
         <button
           onClick={() => handleStop(null)}
-          className="px-12 py-5 rounded-2xl font-arcade font-black text-xl bg-[#ff2a55] text-white shadow-[0_0_30px_rgba(255,42,85,0.6)] hover:scale-105 active:scale-95 transition-transform flex items-center gap-3 cursor-pointer"
+          className="px-12 py-5 rounded-full font-arcade font-bold text-xl bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 transition-all flex items-center gap-3 cursor-pointer"
         >
           <Square className="w-5 h-5 fill-current" /> STOP AT 10!
         </button>
       )}
 
       {status === 'finished' && (
-        <div className="text-sm font-arcade text-slate-400">Attempt recorded</div>
+        <div className="text-sm font-arcade text-[#4A2922]/70">Attempt recorded</div>
       )}
     </div>
   );

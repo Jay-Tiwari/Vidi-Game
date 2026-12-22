@@ -8,7 +8,7 @@ import AdminPage from './pages/AdminPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#06060a] text-white flex flex-col">
+      <div className="min-h-screen bg-[#FFF5E8] text-[#4A2922] flex flex-col">
         <Navbar />
         <main className="flex-1">
           <Routes>

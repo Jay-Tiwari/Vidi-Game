@@ -67,7 +67,7 @@ export default function CupShuffleGame({ onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="mb-8 font-arcade text-sm tracking-wider text-amber-300">
+      <div className="mb-8 font-arcade text-sm tracking-wider text-[#D94355] font-bold">
         {status === 'idle' && 'WATCH THE TREAT, THEN TRACK THE CUP'}
         {status === 'revealing' && 'MEMORISE THIS CUP...'}
         {status === 'shuffling' && 'SHUFFLING FAST...'}
@@ -113,7 +113,7 @@ export default function CupShuffleGame({ onComplete, disabled }) {
         <button
           onClick={startShuffle}
           disabled={disabled}
-          className="px-10 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-pink-400 to-amber-300 text-[#1b1215] flex items-center gap-3 hover:scale-105 transition-transform cursor-pointer"
+          className="px-10 py-4 rounded-full font-arcade font-bold text-lg bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 flex items-center gap-3 hover:brightness-105 transition-all cursor-pointer"
         >
           <Play className="w-5 h-5 fill-current" /> START SHUFFLE
         </button>

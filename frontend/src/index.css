@@ -2,56 +2,63 @@
 
 @layer base {
   :root {
-    --cake-pink: #f472b6;
-    --cake-gold: #fbbf24;
-    --cake-cream: #fef3c7;
-    --bg-cocoa: #140d10;
-    --surface-cocoa: #1f1419;
+    --color-chocolate: #4A2922;
+    --color-cream: #FFF5E8;
+    --color-pink: #F5A6B8;
+    --color-cherry: #D94355;
+    --color-gold: #D9A45B;
+    --color-surface: #FFFCF7;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #140d10;
-    color: #fff8f3;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-chocolate);
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, button, .font-arcade {
+    font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
   }
 }
 
 .font-arcade {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
+}
+
+.font-baloo {
+  font-family: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
 }
 
 .font-mono-arcade {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Fredoka', monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.glass-panel {
-  background: rgba(34, 22, 27, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(251, 191, 36, 0.14);
+.bakery-card {
+  background-color: var(--color-surface);
+  border: 2px solid rgba(245, 166, 184, 0.45);
+  box-shadow: 0 12px 28px -8px rgba(74, 41, 34, 0.12);
 }
 
-.neon-border-blue {
-  box-shadow: 0 0 20px rgba(244, 114, 182, 0.22), inset 0 0 12px rgba(251, 191, 36, 0.08);
-  border-color: rgba(244, 114, 182, 0.45);
-}
-
-.neon-border-purple {
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.2), inset 0 0 12px rgba(251, 191, 36, 0.08);
-  border-color: rgba(251, 191, 36, 0.45);
-}
-
-.neon-border-red {
-  box-shadow: 0 0 20px rgba(251, 113, 133, 0.25), inset 0 0 12px rgba(251, 113, 133, 0.08);
-  border-color: rgba(251, 113, 133, 0.5);
-}
-
-.arcade-grid-bg {
+.bakery-sprinkle-bg {
+  background-color: var(--color-cream);
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(244, 114, 182, 0.08), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.07), transparent 45%),
-    linear-gradient(to right, rgba(255, 243, 224, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 243, 224, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    radial-gradient(circle at 12% 18%, rgba(245, 166, 184, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(217, 164, 91, 0.16) 0%, transparent 42%);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
 }

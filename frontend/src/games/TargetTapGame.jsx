@@ -109,43 +109,43 @@ export default function TargetTapGame({ settings, onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="w-full max-w-lg flex justify-between items-center mb-6 px-2">
-        <div className="font-mono-arcade text-sm">
-          SCORE: <span className="text-[#00f0ff] font-bold text-lg">{score}</span> / {targetHits}
+      <div className="w-full max-w-lg flex justify-between items-center mb-6 px-2 text-[#4A2922]">
+        <div className="font-mono-arcade text-sm font-semibold">
+          SCORE: <span className="text-[#D9A45B] font-bold text-lg">{score}</span> / {targetHits}
         </div>
-        <div className="font-mono-arcade text-sm">
-          TIME: <span className="text-[#ff2a55] font-bold text-lg">{timeLeft}s</span>
+        <div className="font-mono-arcade text-sm font-semibold">
+          TIME: <span className="text-[#D94355] font-bold text-lg">{timeLeft}s</span>
         </div>
       </div>
 
       {/* Arena Track */}
-      <div className="relative w-full max-w-lg h-28 rounded-2xl bg-black/70 border border-white/15 overflow-hidden mb-6 flex items-center">
+      <div className="relative w-full max-w-lg h-28 rounded-3xl bg-[#FFF5E8] border-2 border-[#F5A6B8] overflow-hidden mb-6 flex items-center shadow-inner">
         {/* Target Zone */}
         <div
-          className="absolute top-0 bottom-0 left-[38%] w-[24%] bg-[#00f0ff]/15 border-x-2 border-[#00f0ff] flex items-center justify-center"
+          className="absolute top-0 bottom-0 left-[38%] w-[24%] bg-[#F5A6B8]/30 border-x-2 border-[#D94355] flex items-center justify-center"
         >
-          <span className="font-arcade text-[10px] tracking-widest text-[#00f0ff]/80 uppercase">
+          <span className="font-arcade text-[10px] tracking-widest text-[#D94355] font-bold uppercase">
             ZONE
           </span>
         </div>
 
-        {/* Moving Orb */}
+        {/* Moving Cherry */}
         <div
           style={{ left: `${pos}%` }}
-          className="absolute -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-[#ff2a55] to-[#b026ff] shadow-[0_0_20px_#ff2a55] border-2 border-white"
+          className="absolute -translate-x-1/2 w-10 h-10 rounded-full bg-[#D94355] shadow-[0_4px_14px_rgba(217,67,85,0.45)] border-2 border-[#FFFCF7]"
         />
       </div>
 
       <div className="h-6 mb-4 font-arcade text-sm font-bold tracking-wider">
-        {feedback === 'HIT! +1' && <span className="text-[#00f0ff]">{feedback}</span>}
-        {feedback === 'MISS!' && <span className="text-[#ff2a55]">{feedback}</span>}
+        {feedback === 'HIT! +1' && <span className="text-[#D9A45B]">{feedback}</span>}
+        {feedback === 'MISS!' && <span className="text-[#D94355]">{feedback}</span>}
       </div>
 
       {status === 'idle' && (
         <button
           onClick={startGame}
           disabled={disabled}
-          className="px-10 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-[#00f0ff] to-[#b026ff] text-black flex items-center gap-3 hover:scale-105 transition-transform cursor-pointer"
+          className="px-10 py-4 rounded-full font-arcade font-bold text-lg bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 flex items-center gap-3 hover:brightness-105 transition-all cursor-pointer"
         >
           <Play className="w-5 h-5 fill-current" /> START ARENA
         </button>
@@ -154,9 +154,9 @@ export default function TargetTapGame({ settings, onComplete, disabled }) {
       {status === 'playing' && (
         <button
           onClick={handleTap}
-          className="px-12 py-5 rounded-2xl font-arcade font-black text-xl bg-[#00f0ff] text-black shadow-[0_0_25px_rgba(0,240,255,0.5)] active:scale-95 transition-transform flex items-center gap-3 cursor-pointer"
+          className="px-12 py-5 rounded-full font-arcade font-bold text-xl bg-[#D94355] text-[#FFFCF7] shadow-[0_6px_0_#9b2634] active:translate-y-1 transition-all flex items-center gap-3 cursor-pointer"
         >
-          <Crosshair className="w-6 h-6" /> HIT TARGET
+          <Crosshair className="w-6 h-6" /> HIT CHERRY
         </button>
       )}
     </div>

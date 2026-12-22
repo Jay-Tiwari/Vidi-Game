@@ -59,20 +59,20 @@ export default function ReactionMasterGame({ settings, onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="mb-4 font-mono-arcade text-xs uppercase tracking-widest text-[#00f0ff]">
+      <div className="mb-4 font-mono-arcade text-xs uppercase tracking-widest text-[#D94355] font-bold">
         Winning Threshold: ≤ {maxMs}ms
       </div>
 
       {status === 'idle' ? (
-        <div className="w-full max-w-md h-56 rounded-2xl bg-black/60 border border-white/15 flex flex-col items-center justify-center p-6 text-center">
-          <Zap className="w-10 h-10 text-[#00f0ff] mb-3" />
-          <p className="text-slate-300 text-sm mb-6">
-            Wait for the box to turn <span className="text-emerald-400 font-bold">ELECTRIC GREEN</span>, then tap it as fast as you can!
+        <div className="w-full max-w-md h-56 rounded-3xl bg-[#FFF5E8] border-2 border-[#F5A6B8] flex flex-col items-center justify-center p-6 text-center">
+          <Zap className="w-10 h-10 text-[#D9A45B] mb-3" />
+          <p className="text-[#4A2922]/85 text-sm mb-6">
+            Wait for the box to turn <span className="text-emerald-600 font-bold">SWEET MINT GREEN</span>, then tap it as fast as you can!
           </p>
           <button
             onClick={startTest}
             disabled={disabled}
-            className="px-10 py-3.5 rounded-xl font-arcade font-black bg-gradient-to-r from-[#00f0ff] to-[#b026ff] text-black flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer"
+            className="px-10 py-3.5 rounded-full font-arcade font-bold bg-[#D94355] text-[#FFFCF7] shadow-[0_5px_0_#9b2634] active:translate-y-1 flex items-center gap-2 hover:brightness-105 transition-all cursor-pointer"
           >
             <Play className="w-5 h-5 fill-current" /> START
           </button>
@@ -81,22 +81,22 @@ export default function ReactionMasterGame({ settings, onComplete, disabled }) {
         <button
           onClick={handleZoneClick}
           disabled={status === 'finished'}
-          className={`w-full max-w-md h-56 rounded-2xl border-2 flex flex-col items-center justify-center transition-colors cursor-pointer ${
+          className={`w-full max-w-md h-56 rounded-3xl border-2 flex flex-col items-center justify-center transition-colors cursor-pointer ${
             status === 'waiting'
-              ? 'bg-[#ff2a55]/20 border-[#ff2a55] text-[#ff2a55]'
+              ? 'bg-[#F5A6B8]/35 border-[#D94355] text-[#D94355]'
               : status === 'ready'
-              ? 'bg-emerald-500 border-white text-black shadow-[0_0_40px_rgba(16,185,129,0.7)]'
-              : 'bg-black/60 border-white/15 text-white'
+              ? 'bg-emerald-500 border-[#FFFCF7] text-white shadow-[0_10px_30px_rgba(16,185,129,0.45)]'
+              : 'bg-[#FFF5E8] border-[#F5A6B8] text-[#4A2922]'
           }`}
         >
           {status === 'waiting' && (
-            <span className="font-arcade text-2xl font-black tracking-wider">WAIT FOR GREEN...</span>
+            <span className="font-arcade text-2xl font-bold tracking-wider">WAIT FOR GREEN...</span>
           )}
           {status === 'ready' && (
-            <span className="font-arcade text-3xl font-black tracking-wider">TAP NOW!</span>
+            <span className="font-arcade text-3xl font-bold tracking-wider">TAP NOW!</span>
           )}
           {status === 'finished' && (
-            <span className="font-mono-arcade text-3xl font-black">
+            <span className="font-mono-arcade text-3xl font-bold">
               {reactionMs !== null ? `${reactionMs} ms` : 'EARLY CLICK!'}
             </span>
           )}

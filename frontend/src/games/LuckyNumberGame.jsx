@@ -43,13 +43,13 @@ export default function LuckyNumberGame({ settings, onComplete, disabled }) {
 
   return (
     <div className="flex flex-col items-center py-6">
-      <div className="mb-4 font-mono-arcade text-xs uppercase tracking-widest text-[#00f0ff]">
+      <div className="mb-4 font-mono-arcade text-xs uppercase tracking-widest text-[#D94355] font-bold">
         Range: 1 – 50 &nbsp;|&nbsp; Guesses Left: {maxGuesses - attempts.length} / {maxGuesses}
       </div>
 
       <form onSubmit={handleGuess} className="flex gap-3 w-full max-w-sm mb-6">
         <div className="relative flex-1">
-          <Hash className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Hash className="w-4 h-4 text-[#4A2922]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="number"
             min="1"
@@ -58,13 +58,13 @@ export default function LuckyNumberGame({ settings, onComplete, disabled }) {
             onChange={(e) => setGuess(e.target.value)}
             disabled={finished || disabled}
             placeholder="Enter 1 - 50"
-            className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white font-mono-arcade text-lg focus:outline-none focus:border-[#00f0ff]"
+            className="w-full pl-10 pr-4 py-3.5 rounded-full bg-[#FFF5E8] border-2 border-[#F5A6B8] text-[#4A2922] font-mono-arcade text-lg focus:outline-none focus:border-[#D94355]"
           />
         </div>
         <button
           type="submit"
           disabled={finished || disabled}
-          className="px-6 py-3.5 rounded-xl font-arcade font-bold bg-gradient-to-r from-[#00f0ff] to-[#b026ff] text-black flex items-center gap-2 hover:opacity-90 cursor-pointer"
+          className="px-6 py-3.5 rounded-full font-arcade font-bold bg-[#D94355] text-[#FFFCF7] shadow-[0_5px_0_#9b2634] active:translate-y-1 flex items-center gap-2 hover:brightness-105 cursor-pointer"
         >
           <Send className="w-4 h-4" /> TRY
         </button>
@@ -74,12 +74,12 @@ export default function LuckyNumberGame({ settings, onComplete, disabled }) {
         {attempts.map((a, i) => (
           <div
             key={i}
-            className="flex justify-between items-center px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm"
+            className="flex justify-between items-center px-4 py-2.5 rounded-2xl bg-[#FFF5E8] border border-[#F5A6B8]/60 text-sm"
           >
-            <span className="font-mono-arcade font-bold text-white">Guess #{i + 1}: {a.num}</span>
+            <span className="font-mono-arcade font-bold text-[#4A2922]">Guess #{i + 1}: {a.num}</span>
             <span
               className={`font-arcade text-xs font-bold ${
-                a.hint === 'CORRECT!' ? 'text-emerald-400' : 'text-[#b026ff]'
+                a.hint === 'CORRECT!' ? 'text-emerald-600' : 'text-[#D94355]'
               }`}
             >
               {a.hint}

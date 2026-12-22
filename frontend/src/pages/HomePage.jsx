@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Sparkles, Trophy, Zap, Timer, Target, Brain, Eye, Hash } from 'lucide-react';
+import { Play, Sparkles, CakeSlice, Cookie, Cherry, Timer, Target, Brain, Zap, Eye, Hash, Gift } from 'lucide-react';
 import { fetchGames } from '../utils/api';
 import { arcadeAudio } from '../utils/sound';
+import { getDisplayGameName } from '../utils/gameNames';
 
 const GAME_ICONS = {
   'stop-at-10': Timer,
@@ -23,135 +24,174 @@ export default function HomePage() {
       .catch(() => {});
   }, []);
 
+  const prizes = games
+    .map((g) => ({ gameName: getDisplayGameName(g.slug, g.name), prize: g.prize }))
+    .filter((item) => item.prize);
+
   return (
-    <div className="min-h-[calc(100vh-4rem)] arcade-grid-bg">
+    <div className="min-h-[calc(100vh-4rem)] bakery-sprinkle-bg">
       {/* Hero Section */}
       <section className="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[620px] h-[320px] bg-[#b026ff]/20 blur-[120px] pointer-events-none" />
-        <div className="max-w-5xl mx-auto text-center relative z-10">
+        {/* Floating Dessert Visuals */}
+        <div className="hidden sm:block absolute top-12 left-10 text-[#F5A6B8] opacity-80 animate-float-slow pointer-events-none">
+          <CakeSlice className="w-12 h-12" />
+        </div>
+        <div className="hidden sm:block absolute top-16 right-12 text-[#D9A45B] opacity-80 animate-float-slow pointer-events-none">
+          <Cookie className="w-12 h-12" />
+        </div>
+        <div className="hidden md:block absolute bottom-10 left-20 text-[#D94355] opacity-75 animate-float-slow pointer-events-none">
+          <Cherry className="w-10 h-10" />
+        </div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-[#00f0ff]/30 text-[#00f0ff] text-xs font-bold tracking-widest uppercase mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase mb-5 shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Sweet Cake Stall • Skill-Based Mini-Games
+            <Sparkles className="w-3.5 h-3.5 text-[#D9A45B]" /> The Dessert Arcade
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45 }}
-            className="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-amber-100 via-pink-300 to-amber-300 bg-clip-text text-transparent"
+            transition={{ duration: 0.4 }}
+            className="font-arcade text-4xl sm:text-6xl font-bold tracking-tight text-[#4A2922] mb-4"
           >
-            CAKE STALL ARCADE
+            LIFE IS SWEETER WHEN YOU PLAY!
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.15 }}
-            className="font-arcade text-sm sm:text-lg tracking-[0.2em] text-slate-300 mb-10"
+            transition={{ delay: 0.12 }}
+            className="text-base sm:text-xl text-[#4A2922]/80 max-w-2xl mx-auto mb-8"
           >
-            PLAY YOUR LUCK. BEAT THE GAME. WIN A TREAT.
+            Take a break, play a game and stand a chance to win something delicious!
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-col items-center gap-4"
           >
             <Link
               to="/games"
               onClick={() => arcadeAudio.playClick()}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-arcade font-black text-lg bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 text-[#140d10] shadow-[0_0_30px_rgba(244,114,182,0.4)] hover:scale-105 active:scale-95 transition-transform"
+              className="inline-flex items-center gap-3 px-10 py-4 rounded-full font-arcade font-bold text-xl bg-[#D94355] text-[#FFFCF7] shadow-[0_7px_0_#9b2634] hover:brightness-105 active:translate-y-1 active:shadow-[0_3px_0_#9b2634] transition-all"
             >
               <Play className="w-6 h-6 fill-current" />
-              PLAY NOW
+              LET&apos;S PLAY!
             </Link>
+            <span className="text-sm font-medium text-[#4A2922]/75">
+              Six games. Sweet challenges. Delicious rewards.
+            </span>
           </motion.div>
         </div>
       </section>
 
-      {/* How to Play */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {
-              step: '01',
-              title: 'Pay at the Stall',
-              desc: 'Pay the entry fee in cash to the stall owner to unlock your attempt.',
-              accent: 'text-[#00f0ff] border-[#00f0ff]/30',
-            },
-            {
-              step: '02',
-              title: 'Beat the Challenge',
-              desc: 'Pick any of the 6 skill-based mini-games and beat the winning target.',
-              accent: 'text-[#b026ff] border-[#b026ff]/30',
-            },
-            {
-              step: '03',
-              title: 'Claim Your Treat',
-              desc: 'Show your winning screen and reference code to the stall owner for your prize!',
-              accent: 'text-[#ff2a55] border-[#ff2a55]/30',
-            },
-          ].map((item) => (
-            <div key={item.step} className={`glass-panel rounded-2xl p-6 border ${item.accent}`}>
-              <span className="font-mono-arcade text-xs font-bold tracking-widest opacity-80">
-                STEP {item.step}
-              </span>
-              <h3 className="font-arcade text-lg font-bold text-white mt-1 mb-2">{item.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Available Games Preview */}
+      {/* Featured Games */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-arcade text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[#00f0ff]" /> Available Games
+          <h2 className="font-arcade text-2xl sm:text-3xl font-bold text-[#4A2922]">
+            Featured Games
           </h2>
-          <Link to="/games" className="text-sm font-semibold text-[#00f0ff] hover:underline">
+          <Link to="/games" className="text-sm font-semibold text-[#D94355] hover:underline">
             View All &rarr;
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {games.map((game) => {
-            const Icon = GAME_ICONS[game.slug] || Zap;
+            const Icon = GAME_ICONS[game.slug] || CakeSlice;
+            const displayName = getDisplayGameName(game.slug, game.name);
             return (
               <Link
                 key={game.id}
                 to={`/play/${game.slug}`}
                 onClick={() => arcadeAudio.playClick()}
-                className="glass-panel rounded-2xl p-5 border border-white/10 hover:border-[#00f0ff]/50 transition-all group"
+                className="bakery-card rounded-3xl p-6 hover:-translate-y-1 transition-all group"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff] group-hover:scale-110 transition-transform">
-                    <Icon className="w-5 h-5" />
-                  </div>
+                <div className="w-12 h-12 rounded-2xl bg-[#F5A6B8]/30 border border-[#F5A6B8] flex items-center justify-center text-[#D94355] mb-4 group-hover:scale-110 transition-transform">
+                  <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-arcade font-bold text-white text-base mb-1">{game.name}</h3>
-                <p className="text-xs text-slate-400 line-clamp-2">{game.description}</p>
+                <h3 className="font-arcade font-bold text-[#4A2922] text-lg mb-1.5">
+                  {displayName}
+                </h3>
+                <p className="text-sm text-[#4A2922]/75 line-clamp-2">{game.description}</p>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Rules & Prize Info */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10">
-          <h3 className="font-arcade text-lg font-bold text-white mb-3">Arcade Rules &amp; Prize Info</h3>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300">
-            <li>• One cash entry fee covers one single game attempt.</li>
-            <li>• All games are 100% skill-based with transparent winning targets.</li>
-            <li>• Winners must show the Win Screen &amp; reference code immediately.</li>
-            <li>• Prizes are redeemed directly at the stall counter while stocks last.</li>
-          </ul>
+      {/* How to Play */}
+      <section id="how-to-play" className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+        <h2 className="font-arcade text-2xl sm:text-3xl font-bold text-[#4A2922] mb-6">
+          How to Play
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {[
+            'Choose your favourite game.',
+            'Pay the stall owner.',
+            'Play your challenge.',
+            'Show your result to the owner.',
+            'Claim your delicious reward if you win.',
+          ].map((text, idx) => (
+            <div key={idx} className="bakery-card rounded-3xl p-5">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A6B8]/40 text-[#4A2922] font-arcade font-bold text-sm mb-3">
+                {idx + 1}
+              </span>
+              <p className="text-sm font-medium text-[#4A2922]">{text}</p>
+            </div>
+          ))}
         </div>
       </section>
+
+      {/* Sweet Rewards */}
+      <section id="prizes" className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+        <h2 className="font-arcade text-2xl sm:text-3xl font-bold text-[#4A2922] mb-6 flex items-center gap-2">
+          <Gift className="w-6 h-6 text-[#D94355]" /> Sweet Rewards
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {prizes.map((item, idx) => (
+            <div key={idx} className="bakery-card rounded-3xl p-5 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-[#D9A45B]/20 border border-[#D9A45B]/60 flex items-center justify-center text-[#D9A45B] shrink-0">
+                <CakeSlice className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-arcade font-bold text-[#4A2922] text-base">
+                  {item.prize.name}
+                </h3>
+                {item.prize.description && (
+                  <p className="text-xs text-[#4A2922]/75 mt-1">{item.prize.description}</p>
+                )}
+                <span className="inline-block mt-2 text-[11px] font-semibold text-[#D94355]">
+                  Win in {item.gameName}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t-2 border-[#F5A6B8]/40 bg-[#FFFCF7] py-8 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <div className="font-arcade font-bold text-lg text-[#4A2922]">
+              The Dessert Arcade
+            </div>
+            <div className="text-xs text-[#4A2922]/70">
+              Six games. Sweet challenges. Delicious rewards.
+            </div>
+          </div>
+          <div className="text-xs text-[#4A2922]/65">
+            &copy; {new Date().getFullYear()} The Dessert Arcade. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
