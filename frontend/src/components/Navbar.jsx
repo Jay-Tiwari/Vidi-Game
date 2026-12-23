@@ -42,7 +42,7 @@ export default function Navbar() {
           <img
             src="/assets/branding/business-logo.png"
             alt="Vidi's Cake Hub"
-            className="h-10 w-auto object-contain rounded-lg"
+            className="h-10 w-10 object-cover rounded-full border border-[#F5A6B8]"
           />
           <span className="font-arcade font-bold tracking-wide text-base sm:text-xl text-[#4A2922]">
             The Dessert Arcade

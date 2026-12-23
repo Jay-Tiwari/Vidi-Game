@@ -52,7 +52,7 @@ export default function HomePage() {
             <img
               src="/assets/branding/business-logo.png"
               alt="Vidi's Cake Hub"
-              className="h-20 sm:h-24 w-auto object-contain drop-shadow-sm"
+              className="h-20 w-20 sm:h-24 sm:w-24 object-cover rounded-full border-2 border-[#F5A6B8] drop-shadow-sm"
             />
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#D9A45B]" /> The Dessert Arcade
@@ -190,7 +190,7 @@ export default function HomePage() {
             <img
               src="/assets/branding/business-logo.png"
               alt="Vidi's Cake Hub"
-              className="h-10 w-auto object-contain"
+              className="h-10 w-10 object-cover rounded-full border border-[#F5A6B8]"
             />
             <div>
               <div className="font-arcade font-bold text-lg text-[#4A2922]">

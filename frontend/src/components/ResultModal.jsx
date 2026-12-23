@@ -36,7 +36,7 @@ export default function ResultModal({ result, onPlayAgain }) {
             <img
               src="/assets/branding/business-logo.png"
               alt="Vidi's Cake Hub"
-              className="h-8 w-auto object-contain"
+              className="h-8 w-8 object-cover rounded-full border border-[#F5A6B8]"
             />
             <span className="font-arcade text-sm font-bold text-[#4A2922]/75">
               The Dessert Arcade
