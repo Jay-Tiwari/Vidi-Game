@@ -67,11 +67,13 @@ export default function AdminPage() {
           className="w-full max-w-sm bakery-card rounded-3xl p-8"
         >
           <div className="flex items-center gap-3 mb-6">
-            <img
-              src="/assets/branding/business-logo.png"
-              alt="Vidi's Cake Hub"
-              className="h-9 w-9 object-cover rounded-full border border-[#F5A6B8]"
-            />
+            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+              <img
+                src="/assets/branding/business-logo.png"
+                alt="Vidi's Cake Hub"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <Shield className="w-6 h-6 text-[#D94355]" />
             <h1 className="font-arcade text-xl font-bold text-[#4A2922]">OWNER ADMIN</h1>
           </div>
@@ -125,11 +127,13 @@ export default function AdminPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <img
-              src="/assets/branding/business-logo.png"
-              alt="Vidi's Cake Hub"
-              className="h-9 w-9 object-cover rounded-full border border-[#F5A6B8]"
-            />
+            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+              <img
+                src="/assets/branding/business-logo.png"
+                alt="Vidi's Cake Hub"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <Shield className="w-6 h-6 text-[#D94355]" />
             <h1 className="font-arcade text-2xl font-bold text-[#4A2922]">WINS &amp; LOSSES</h1>
           </div>

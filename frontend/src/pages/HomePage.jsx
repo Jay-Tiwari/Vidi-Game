@@ -49,11 +49,13 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center gap-3 mb-5"
           >
-            <img
-              src="/assets/branding/business-logo.png"
-              alt="Vidi's Cake Hub"
-              className="h-20 w-20 sm:h-24 sm:w-24 object-cover rounded-full border-2 border-[#F5A6B8] drop-shadow-sm"
-            />
+            <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border-2 border-[#F5A6B8] shadow-sm flex items-center justify-center">
+              <img
+                src="/assets/branding/business-logo.png"
+                alt="Vidi's Cake Hub"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#D9A45B]" /> The Dessert Arcade
             </div>
@@ -187,11 +189,13 @@ export default function HomePage() {
       <footer className="border-t-2 border-[#F5A6B8]/40 bg-[#FFFCF7] py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
-            <img
-              src="/assets/branding/business-logo.png"
-              alt="Vidi's Cake Hub"
-              className="h-10 w-10 object-cover rounded-full border border-[#F5A6B8]"
-            />
+            <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+              <img
+                src="/assets/branding/business-logo.png"
+                alt="Vidi's Cake Hub"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div>
               <div className="font-arcade font-bold text-lg text-[#4A2922]">
                 The Dessert Arcade
