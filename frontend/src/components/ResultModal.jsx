@@ -37,7 +37,7 @@ export default function ResultModal({ result, onPlayAgain }) {
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-cover scale-[1.22]"
+                className="w-full h-full object-cover scale-[1.06]"
               />
             </div>
             <span className="font-arcade text-sm font-bold text-[#4A2922]/75">

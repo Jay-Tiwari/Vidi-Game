@@ -71,7 +71,7 @@ export default function AdminPage() {
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-cover scale-[1.22]"
+                className="w-full h-full object-cover scale-[1.06]"
               />
             </div>
             <Shield className="w-6 h-6 text-[#D94355]" />
@@ -131,7 +131,7 @@ export default function AdminPage() {
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-cover scale-[1.22]"
+                className="w-full h-full object-cover scale-[1.06]"
               />
             </div>
             <Shield className="w-6 h-6 text-[#D94355]" />

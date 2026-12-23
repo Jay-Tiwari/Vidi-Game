@@ -53,7 +53,7 @@ export default function HomePage() {
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-cover scale-[1.22]"
+                className="w-full h-full object-cover scale-[1.06]"
               />
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase shadow-sm">
@@ -193,7 +193,7 @@ export default function HomePage() {
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-cover scale-[1.22]"
+                className="w-full h-full object-cover scale-[1.06]"
               />
             </div>
             <div>
