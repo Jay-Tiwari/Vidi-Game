@@ -43,7 +43,7 @@ export default function Navbar() {
             <img
               src="/assets/branding/business-logo.png"
               alt="Vidi's Cake Hub"
-              className="w-full h-full object-cover scale-[1.14]"
+              className="w-full h-full object-cover scale-[1.22]"
             />
           </div>
           <span className="font-arcade font-bold tracking-wide text-base sm:text-xl text-[#4A2922]">
