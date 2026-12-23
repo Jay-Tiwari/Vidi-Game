@@ -39,11 +39,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-[#FFF5E8]/95 backdrop-blur-md border-b-2 border-[#F5A6B8]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 group" onClick={() => arcadeAudio.playClick()}>
-          <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+          <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
             <img
               src="/assets/branding/business-logo.png"
               alt="Vidi's Cake Hub"
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover scale-[1.14]"
             />
           </div>
           <span className="font-arcade font-bold tracking-wide text-base sm:text-xl text-[#4A2922]">

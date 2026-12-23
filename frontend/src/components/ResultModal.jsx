@@ -33,11 +33,11 @@ export default function ResultModal({ result, onPlayAgain }) {
           className="w-full max-w-md rounded-3xl p-6 sm:p-8 bg-[#FFFCF7] border-2 border-[#F5A6B8] shadow-[0_20px_50px_rgba(74,41,34,0.22)] text-center"
         >
           <div className="flex items-center justify-center gap-2 mb-3">
-            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover scale-[1.14]"
               />
             </div>
             <span className="font-arcade text-sm font-bold text-[#4A2922]/75">

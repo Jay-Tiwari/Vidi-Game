@@ -67,11 +67,11 @@ export default function AdminPage() {
           className="w-full max-w-sm bakery-card rounded-3xl p-8"
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover scale-[1.14]"
               />
             </div>
             <Shield className="w-6 h-6 text-[#D94355]" />
@@ -127,11 +127,11 @@ export default function AdminPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden bg-[#FFFCF7] border border-[#F5A6B8] flex items-center justify-center">
+            <div className="h-9 w-9 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
               <img
                 src="/assets/branding/business-logo.png"
                 alt="Vidi's Cake Hub"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover scale-[1.14]"
               />
             </div>
             <Shield className="w-6 h-6 text-[#D94355]" />
