@@ -39,7 +39,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-[#FFF5E8]/95 backdrop-blur-md border-b-2 border-[#F5A6B8]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 group" onClick={() => arcadeAudio.playClick()}>
-          <span className="font-arcade font-bold tracking-wide text-lg sm:text-xl text-[#4A2922]">
+          <img
+            src="/assets/branding/business-logo.png"
+            alt="Vidi's Cake Hub"
+            className="h-10 w-auto object-contain rounded-lg"
+          />
+          <span className="font-arcade font-bold tracking-wide text-base sm:text-xl text-[#4A2922]">
             The Dessert Arcade
           </span>
         </Link>

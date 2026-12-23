@@ -32,8 +32,15 @@ export default function ResultModal({ result, onPlayAgain }) {
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           className="w-full max-w-md rounded-3xl p-6 sm:p-8 bg-[#FFFCF7] border-2 border-[#F5A6B8] shadow-[0_20px_50px_rgba(74,41,34,0.22)] text-center"
         >
-          <div className="font-arcade text-sm font-bold text-[#4A2922]/70 mb-3">
-            The Dessert Arcade
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <img
+              src="/assets/branding/business-logo.png"
+              alt="Vidi's Cake Hub"
+              className="h-8 w-auto object-contain"
+            />
+            <span className="font-arcade text-sm font-bold text-[#4A2922]/75">
+              The Dessert Arcade
+            </span>
           </div>
 
           {result.won ? (

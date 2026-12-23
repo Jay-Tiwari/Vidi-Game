@@ -47,9 +47,16 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase mb-5 shadow-sm"
+            className="flex flex-col items-center gap-3 mb-5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#D9A45B]" /> The Dessert Arcade
+            <img
+              src="/assets/branding/business-logo.png"
+              alt="Vidi's Cake Hub"
+              className="h-20 sm:h-24 w-auto object-contain drop-shadow-sm"
+            />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFCF7] border-2 border-[#F5A6B8] text-[#4A2922] text-xs font-bold tracking-wider uppercase shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A45B]" /> The Dessert Arcade
+            </div>
           </motion.div>
 
           <motion.h1
@@ -179,12 +186,19 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="border-t-2 border-[#F5A6B8]/40 bg-[#FFFCF7] py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <div className="font-arcade font-bold text-lg text-[#4A2922]">
-              The Dessert Arcade
-            </div>
-            <div className="text-xs text-[#4A2922]/70">
-              Six games. Sweet challenges. Delicious rewards.
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/branding/business-logo.png"
+              alt="Vidi's Cake Hub"
+              className="h-10 w-auto object-contain"
+            />
+            <div>
+              <div className="font-arcade font-bold text-lg text-[#4A2922]">
+                The Dessert Arcade
+              </div>
+              <div className="text-xs text-[#4A2922]/70">
+                Six games. Sweet challenges. Delicious rewards.
+              </div>
             </div>
           </div>
           <div className="text-xs text-[#4A2922]/65">
